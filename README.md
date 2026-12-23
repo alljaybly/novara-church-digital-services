@@ -1,46 +1,74 @@
-# NOVARA — Foundation Starter
+# NOVARA — Congregation Connect
 
-**Status:** Foundation planning scaffold — not a running application.
+**Status:** Working front-end pilot demonstration; not yet a production service.
 
-NOVARA is an independent, subscription-based digital services platform for churches. This starter keeps NOVARA's product identity, architecture decisions, requirements and delivery plan separate from any upstream foundation such as ChurchApps/B1.
+NOVARA is an independent, subscription-based digital services platform for churches. This repository contains NOVARA-owned product code and its architecture, security and delivery decisions. It is not a rebranded copy of an upstream church platform.
+
+## Current application
+
+The Next.js application runs in GitHub Codespaces and provides a clickable demonstration with three perspectives:
+
+- **Visitor:** public congregation information.
+- **Member:** sample notices, events and resources.
+- **Church administrator:** sample congregation administration and notice management.
+
+The demonstration includes navigation, notice search and detail views, local-only notice creation, and accessibility display controls.
+
+**Important:** all demonstration records are fictional and held in browser-side React state. There is currently no real sign-in, database, persistent storage, tenant isolation, email or push delivery, or production authorisation. Creating a notice in the demo does not save it to a server.
 
 ## First product
+
 **NOVARA Congregation Connect — Pilot Edition**
 
-Initial pilot capabilities:
+The intended initial pilot capabilities are:
+
 1. Public congregation profile and website.
 2. Member registration, verification and sign-in.
-3. Member profiles and role-based permissions.
+3. Member profiles and scoped role-based permissions.
 4. Congregation noticeboard.
 5. Events and opt-in reminders (no booking/RSVP in the initial release).
 6. Digital service programmes.
 7. Basic church resource library.
 8. Essential congregation administration.
 
-## Important boundaries
-- This is not a rebranded copy of ChurchApps.
-- No upstream repository is modified by this scaffold.
-- ChurchApps/B1 remains a candidate foundation pending the validation gates in `docs/FOUNDATION-DECISIONS.md`.
-- No live personal, pastoral, financial or children's data belongs in development fixtures.
-- No paid hosting, API, or vendor commitment is assumed.
+## Current technical setup
 
-## Documents
+- Next.js 16 and React 19.
+- Node.js 24 and Yarn 4.15.0.
+- Yarn configured with the `node-modules` linker.
+- GitHub Codespaces is the current development environment.
+- The committed `yarn.lock` is the dependency reproducibility baseline.
+
+The Codespaces preview is for development and demonstration only. It is not production hosting.
+
+## Important boundaries
+
+- No live personal, pastoral, financial or children's data belongs in development fixtures.
+- No paid hosting, API, database, domain or vendor commitment is assumed.
+- ChurchApps/B1 remains a candidate foundation pending the validation gates in `docs/FOUNDATION-DECISIONS.md`.
+- No upstream repository is modified by this project.
+- Do not deploy this demonstration as a production service.
+
+## Project documents
+
 - `docs/PRODUCT-SCOPE.md` — first pilot scope and exclusions.
 - `docs/FOUNDATION-DECISIONS.md` — current decisions and validation gates.
 - `docs/SECURITY-AND-PRIVACY.md` — security, privacy and safeguarding requirements.
 - `docs/DELIVERY-ROADMAP.md` — practical build sequence.
-- `architecture/DOMAIN-MODEL.md` — initial domain model.
+- `docs/IMPLEMENTATION-READINESS.md` — current engineering status and next gates.
+- `architecture/DOMAIN-MODEL.md` — initial conceptual domain model.
 - `architecture/SYSTEM-BOUNDARIES.md` — proposed system boundaries.
 
-## Proposed repository strategy
-Keep NOVARA-owned work in its own repository. Integrate reusable upstream components only after licence, dependency, security and operational checks. Preserve upstream copyright and licence notices. Track all adaptations and upstream versions.
-
 ## Next engineering gate
-Create a minimal NOVARA-owned application shell only after the foundation checks are satisfied:
-- supported runtime and build pipeline verified;
-- tenant isolation tests designed;
-- authentication and permission boundaries defined;
-- deployment, backup and restore plan costed;
-- first pilot congregation and its authorised contacts identified.
 
-Do not deploy this scaffold as a production service.
+Design and test the persistent data foundation before connecting real users:
+
+- choose a maintainable, affordable database and deployment approach;
+- define platform, congregation and user ownership boundaries;
+- implement server-side authorisation for every data operation;
+- prove that one congregation cannot read or change another congregation's private data;
+- define account verification, role assignment, audit and data export;
+- test backup and restore;
+- keep all test data synthetic.
+
+Do not add live congregation or member data until the security, privacy, operational and legal gates have been reviewed.
