@@ -1,32 +1,58 @@
 # Implementation Readiness — Technical Gate
 
-**Status:** Initial repository and runtime inspection completed. No application framework has been selected and no production deployment is authorised.
+**Status:** Working Next.js front-end demonstration verified in GitHub Codespaces. Production architecture and deployment are not yet approved.
 
-## NOVARA repository status
-The default branch currently contains the seven foundation documents and no application package manifest or CI workflow. It is a planning scaffold, not a running application.
+## Current NOVARA application
 
-## Reusable foundation runtime findings
-The current public manifests inspected for the ChurchApps candidate report:
+The `pilot-readiness` branch contains a running Next.js 16 / React 19 application. The visitor, member and church-administrator demonstration views have been exercised in the Codespaces preview. The production build and TypeScript checks completed successfully in the development environment.
 
-- API: Node.js `>=24.0.0`, Yarn `4.15.0`; package scripts require Yarn Berry.
-- B1App: Node.js `>=24.0.0`, Yarn `4.15.0`; Next.js `^16.4.6` and React `^19.2.6`.
-- The API README's current local-development instructions use Node 24, `corepack enable`, `yarn install --immutable` and `yarn dev`.
-- The B1App is a plausible member-facing web/PWA starting point, but it is not yet approved as NOVARA's application foundation.
+The current demonstration is intentionally front-end only:
 
-These are repository observations, not a completed dependency, security or operational audit. Dependency licences, upstream adaptation requirements, tenant boundaries, export/restore and deployment costs remain open gates.
+- sample data is fictional and held in client-side React state;
+- there is no authentication or account verification;
+- there is no database or server-side persistence;
+- there is no production tenant isolation or server-side role enforcement;
+- notice creation is local to the current browser session;
+- no email, push notification or reminder is actually delivered.
 
-## Local build constraint
-The currently available recovery desktop is 32-bit Windows with 2 GB RAM and is not a suitable primary build environment for this modern Node/Next.js stack. Do not make local installation of the full stack a prerequisite. A remote build/test route must be checked before implementation.
+The app must not be treated as production-ready or used with real member information.
 
-## Immediate next gates
-1. Verify a no-cost or explicitly approved remote build/test route for a private repository.
-2. Complete a focused review of the B1App integration seams and API authentication/tenant model.
-3. Define synthetic-only tenant-isolation tests before any member-facing feature work.
-4. Compare the cost and operational requirements of a small pilot deployment, including backups and domain.
-5. Record a go/no-go decision on reuse before importing or adapting upstream code.
+## Current runtime and repository setup
 
-## Guardrails
-- Do not modify upstream ChurchApps repositories.
-- Do not add live personal, pastoral, financial or children's data to development fixtures.
-- Do not add paid services, API keys, hosting or payment commitments without explicit approval.
-- Keep NOVARA product code in this repository and preserve upstream notices for any approved reuse.
+- Node.js 24.
+- Yarn 4.15.0 via Corepack.
+- Next.js 16.4.6 and React 19.2.6.
+- Yarn `nodeLinker: node-modules`.
+- `yarn.lock` committed to make dependency resolution reproducible.
+- GitHub Codespaces is the current remote development and build environment.
+- The available 32-bit Windows desktop with 2 GB RAM is not a suitable primary environment for this stack.
+
+The Codespaces preview is a development environment, not production hosting. Avoid paid services, API keys, hosting, domains or payment commitments without explicit approval.
+
+## Reusable foundation review
+
+ChurchApps/B1 remains a candidate for selective reuse, not an approved dependency. The API and B1App runtime observations are recorded in `docs/FOUNDATION-DECISIONS.md`. Dependency licences, upstream adaptation requirements, tenant boundaries, export/restore, security and deployment costs still require focused validation.
+
+Do not modify upstream ChurchApps repositories. Keep NOVARA product code in this repository and preserve upstream notices for any reuse approved later.
+
+## Immediate engineering gates
+
+1. **Data architecture:** compare a small, maintainable database and hosting approach against the no/low-budget constraint. Include backup, restore, export and ongoing cost.
+2. **Tenant model:** define platform customer, denomination/governance scope, congregation, account, membership and role relationships. Do not assume a person belonging to one congregation can access another congregation's private records.
+3. **Authorisation:** design server-side, deny-by-default checks for every read, write, export and background task. Hiding a menu item is not security.
+4. **Isolation tests:** create synthetic test tenants and prove that cross-congregation reads and writes are denied, including guessed identifiers and administrative paths.
+5. **Identity lifecycle:** define registration, verification, invitation, role assignment, account recovery, session handling and leadership succession.
+6. **Operational readiness:** cost the pilot deployment, backups, restoration tests, monitoring and data export before choosing a production provider.
+7. **Pilot validation:** identify a willing congregation and authorised contacts before any live rollout.
+
+## Security and data guardrails
+
+- Use synthetic fixtures only; never put real personal, pastoral, financial or children's data into development.
+- Religious affiliation, pastoral conversations, prayer requests, assistance needs, children's information and funeral/burial records require heightened protection.
+- Enforce access on the server for every data operation.
+- Keep sensitive domains separately permissioned and audited.
+- Obtain qualified review of POPIA, special personal information, children's information, operator agreements and cross-border processing before live deployment.
+
+## Current decision
+
+**Proceed with the application foundation, but do not yet connect real users or sensitive data.** The next implementation increment should be a documented data/tenant design and automated isolation tests, followed by the smallest viable persistent data layer. Select a provider only after cost, privacy, portability and operational requirements are compared.
