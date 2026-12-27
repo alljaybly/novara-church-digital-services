@@ -11,7 +11,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:tenant-isolation": "node --test tests/tenant-isolation.test.mjs"
+    "test:tenant-isolation": "node --test tests/tenant-isolation.test.mjs",
+    "test:security": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "next": "16.4.6",
