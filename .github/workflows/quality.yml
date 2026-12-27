@@ -29,3 +29,78 @@ jobs:
         run: corepack yarn typecheck
       - name: Build application
         run: corepack yarn build
+
+  migration:
+    runs-on: ubuntu-latest
+    container: postgres:16
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Apply identity and membership migration
+        env:
+          PGPASSWORD: postgres
+        run: >-
+          psql -h postgres -U postgres -d postgres
+          -v ON_ERROR_STOP=1
+          -f supabase/migrations/202612270001_identity_membership_foundation.sql
+      - name: Verify schema and row-level security
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h postgres -U postgres -d postgres -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare
+            table_name text;
+          begin
+            foreach table_name in array array[
+              'novara_identities',
+              'novara_profiles',
+              'novara_platform_tenants',
+              'novara_governance_units',
+              'novara_congregations',
+              'novara_memberships',
+              'novara_roles',
+              'novara_permissions',
+              'novara_role_permissions',
+              'novara_membership_roles',
+              'novara_audit_events'
+            ]
+            loop
+              if not exists (
+                select 1
+                from pg_class c
+                join pg_namespace n on n.oid = c.relnamespace
+                where n.nspname = 'public'
+                  and c.relname = table_name
+                  and c.relrowsecurity
+              ) then
+                raise exception 'RLS is not enabled on %', table_name;
+              end if;
+            end loop;
+          end
+          $$;
+
+          insert into public.novara_permissions (permission_key, description)
+          values ('notice.read', 'Test permission key');
+          do $$
+          begin
+            begin
+              insert into public.novara_permissions (permission_key, description)
+              values ('Invalid Permission', 'Must be rejected');
+              raise exception 'Invalid permission key was accepted';
+            exception when check_violation then
+              null;
+            end;
+          end
+          $$;
+          SQL
