@@ -32,10 +32,10 @@ jobs:
 
   migration:
     runs-on: ubuntu-latest
-    container: postgres:16
+    container: postgres:17
     services:
       postgres:
-        image: postgres:16
+        image: postgres:17
         env:
           POSTGRES_PASSWORD: postgres
         options: >-
