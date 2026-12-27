@@ -23,8 +23,8 @@ jobs:
         run: corepack enable
       - name: Install locked dependencies
         run: corepack yarn install --immutable
-      - name: Run tenant isolation tests
-        run: corepack yarn test:tenant-isolation
+      - name: Run security tests
+        run: corepack yarn test:security
       - name: Type-check
         run: corepack yarn typecheck
       - name: Build application
