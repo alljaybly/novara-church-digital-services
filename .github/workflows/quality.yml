@@ -19,14 +19,13 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: yarn
       - name: Enable Corepack
         run: corepack enable
       - name: Install locked dependencies
-        run: yarn install --immutable
+        run: corepack yarn install --immutable
       - name: Run tenant isolation tests
-        run: yarn test:tenant-isolation
+        run: corepack yarn test:tenant-isolation
       - name: Type-check
-        run: yarn typecheck
+        run: corepack yarn typecheck
       - name: Build application
-        run: yarn build
+        run: corepack yarn build
