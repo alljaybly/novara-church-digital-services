@@ -100,7 +100,7 @@ create table if not exists public.novara_roles (
 
 create table if not exists public.novara_permissions (
   permission_key text primary key
-    check (permission_key ~ '^[a-z][a-z0-9]*(\\.[a-z][a-z0-9_]*){1,3}$'),
+    check (permission_key ~ '^[a-z][a-z0-9]*([.][a-z][a-z0-9_]*){1,3}$'),
   description text not null
 );
 
@@ -141,7 +141,8 @@ create table if not exists public.novara_audit_events (
   target_id text,
   outcome text not null check (outcome in ('success', 'denied', 'failure')),
   occurred_at timestamptz not null default now(),
-  metadata jsonb not null default '{}'::jsonb,
+  metadata jsonb not null default '{}'::jsonb
+    check (jsonb_typeof(metadata) = 'object'),
   foreign key (congregation_id, platform_tenant_id)
     references public.novara_congregations(id, platform_tenant_id)
     on delete restrict
