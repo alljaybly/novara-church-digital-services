@@ -78,7 +78,11 @@ create table if not exists public.novara_memberships (
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now(),
   unique (id, congregation_id),
-  unique (identity_id, congregation_id)
+  unique (identity_id, congregation_id),
+  check (
+    (status = 'active' and verified_by_identity_id is not null and verified_at is not null)
+    or status <> 'active'
+  )
 );
 
 create table if not exists public.novara_roles (
