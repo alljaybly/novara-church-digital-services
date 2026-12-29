@@ -9,7 +9,7 @@ The `pilot-readiness` branch contains a running Next.js 16 / React 19 applicatio
 The current demonstration is intentionally front-end only:
 
 - sample data is fictional and held in client-side React state;
-- there is no authentication or account verification;
+- a Supabase Auth email sign-in scaffold is present for synthetic development, but a complete verified authentication, account-provisioning and authorisation flow is not implemented;
 - there is no database or server-side persistence;
 - there is no production tenant isolation or server-side role enforcement;
 - notice creation is local to the current browser session;

@@ -43,9 +43,9 @@ The function accepts session and membership data as inputs for testing. Producti
 
 Automated tests cover these deny-by-default cases. They are policy unit tests, not an end-to-end security certification.
 
-## Provider decision remains open
+## Provider decision and environment boundary
 
-Supabase is a candidate for the development pilot, not an approved production provider. Before selecting it, verify current plan limits, region availability, operator terms, backups, recovery, export, cross-border transfer safeguards and total cost. Keep identity-provider IDs abstracted so NOVARA can migrate providers without changing membership semantics.
+Supabase Auth is selected and configured for the synthetic development project. This selection does not approve a production identity provider, production database/hosting provider, or data-residency location. The checked-in Supabase configuration describes local development; hosted project settings must be reviewed separately and are not changed by this documentation. Before production selection or real-data use, verify plan limits, region availability, operator terms, backups, recovery, export, cross-border transfer safeguards and total cost. Keep identity-provider IDs abstracted so NOVARA can migrate providers without changing membership semantics.
 
 ## Prohibited until further review
 

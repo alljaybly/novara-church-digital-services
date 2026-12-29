@@ -34,7 +34,7 @@ Before production selection, compare:
 - hosting region, POPIA/operator terms and cross-border processing;
 - a clear exit path that avoids provider lock-in.
 
-A production database must be selected only after this review. No hosted provider, paid plan or live-data migration is authorised by this prototype.
+Supabase Auth is selected for the synthetic development project only. A production database and hosting provider, production identity-provider use, and data-residency location remain unapproved until this review is complete. No paid plan or live-data migration is authorised by this prototype.
 
 ## Run the tests
 

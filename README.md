@@ -14,7 +14,7 @@ The Next.js application runs in GitHub Codespaces and provides a clickable demon
 
 The demonstration includes navigation, notice search and detail views, local-only notice creation, and accessibility display controls.
 
-**Important:** all demonstration records are fictional and held in browser-side React state. There is currently no real sign-in, database, persistent storage, tenant isolation, email or push delivery, or production authorisation. Creating a notice in the demo does not save it to a server.
+**Important:** all demonstration records are fictional and held in browser-side React state. A Supabase Auth email sign-in scaffold is present for synthetic development, but the demonstration has no complete account provisioning, NOVARA membership authorisation, database-backed application data, persistent notice storage, tenant isolation, email or push delivery, or production authorisation. Creating a notice in the demo does not save it to a server. Supabase Auth is selected for development only; production provider and data-residency approval remain outstanding.
 
 ## First product
 

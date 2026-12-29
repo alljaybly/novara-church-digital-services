@@ -1,7 +1,9 @@
 # Authentication Implementation Contract
 
-**Status:** Provider-neutral implementation contract. No provider is selected or connected.
+**Status:** Supabase Auth is selected and configured for the synthetic development project. This contract governs the application integration; authentication and authorisation are not yet complete.
 **Scope:** Synthetic development and pilot preparation only. Do not use real member data.
+
+The checked-in `supabase/config.jsonc` defines local development settings. It does not by itself establish the effective settings of a hosted Supabase project. Hosted development settings must be reviewed separately; no hosted change is implied by this document. Production identity-provider selection, hosting/data residency, and related privacy and operator approvals remain outstanding.
 
 ## 1. Security boundary
 
@@ -99,7 +101,7 @@ The initial migration deliberately enables RLS with no client policies. Keep tha
 
 ## 7. Provider selection gate
 
-Supabase Auth with PostgreSQL is a candidate for a low-cost pilot, not an approved commitment. Before implementation, confirm:
+Supabase Auth is selected for the development project. This does not approve Supabase or any other provider for production, and it does not approve a production hosting region or data residency. Before any production selection or real-data use, confirm:
 - current free-plan limits and inactivity behaviour;
 - supported hosting region and cross-border processing implications;
 - POPIA operator terms, subprocessors and data-processing terms;

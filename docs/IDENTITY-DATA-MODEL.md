@@ -1,6 +1,6 @@
 # Identity Data Model — Initial Relational Design
 
-**Status:** Proposed schema for review and migration planning. Not yet applied to a database.
+**Status:** Proposed schema. The identity migration was reported as applied to the hosted development database on 27 December 2026. Its current hosted migration history still requires independent verification.
 
 ## Design goals
 
@@ -29,7 +29,7 @@
 
 ## Provider mapping
 
-If Supabase is selected for the pilot, its Auth user UUID is the external identity key. NOVARA-owned profile, tenant, congregation, membership and authorisation data remain in NOVARA tables. Do not duplicate passwords or authentication secrets.
+Supabase Auth is selected for synthetic development. If retained for a pilot, its Auth user UUID is the external identity key. This development selection does not approve a production provider or data-residency location. NOVARA-owned profile, tenant, congregation, membership and authorisation data remain in NOVARA tables. Do not duplicate passwords or authentication secrets.
 
 Keep provider identifiers behind a small identity adapter so that a future provider change does not alter the domain model.
 
@@ -73,7 +73,7 @@ The initial database migration should create structure only and enable row-level
 
 Do not add prayer requests, pastoral conversations, assistance cases, children's data, funeral/burial contributions, donations, financial ledgers, private messages or AI interaction content yet. These require separate data minimisation, permissions, retention and safeguarding design.
 
-## Open decisions before migration
+## Open decisions before production data use
 
 - Confirm the pilot's actual governance hierarchy and who may verify membership.
 - Confirm whether the first pilot requires one or multiple congregations under one customer.
