@@ -4,6 +4,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
+import { parseSupabaseDbQueryRows } from "./supabase-db-query-output.mjs";
 
 const LOCAL_ONLY = new Set(["localhost", "127.0.0.1", "::1"]);
 
@@ -273,13 +274,7 @@ async function restRequest(apiUrl, anonKey, path, { token, method = "GET", body 
 
 async function dbRows(sql) {
   const output = runSupabase(["db", "query", "--output", "json", sql], "Local verification query failed.");
-  const start = output.indexOf("{");
-  if (start < 0) throw new Error("Supabase CLI did not return the expected local query result.");
-  try {
-    return JSON.parse(output.slice(start)).rows ?? [];
-  } catch {
-    throw new Error("Supabase CLI returned an unreadable local query result.");
-  }
+  return parseSupabaseDbQueryRows(output);
 }
 
 test("real local Auth email and PostgREST JWT onboarding flow", async (t) => {
