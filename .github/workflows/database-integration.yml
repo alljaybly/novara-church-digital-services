@@ -1,0 +1,124 @@
+name: Database integration tests
+
+on:
+  pull_request:
+  push:
+    branches: [pilot-readiness]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: database-integration-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  supabase-postgres-17:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      CI: "true"
+      SUPABASE_ACCESS_TOKEN: ""
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Enable Corepack, select the locked Yarn version, and install dependencies
+        run: |
+          corepack enable
+          corepack prepare yarn@4.15.0 --activate
+          test "$(corepack yarn --version)" = "4.15.0"
+          corepack yarn install --immutable
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 3.8.0
+      - name: Run Node security tests and TypeScript checks
+        run: |
+          corepack yarn test:security
+          corepack yarn typecheck
+      - name: Refuse any linked Supabase project state
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -e supabase/.temp/linked-project.json ]]; then
+            echo "Refusing database tests with linked Supabase project state."
+            exit 1
+          fi
+          grep -Eq '"major_version"[[:space:]]*:[[:space:]]*17' supabase/config.jsonc
+      - name: Verify all four repository migrations are present
+        shell: bash
+        run: |
+          set -euo pipefail
+          for migration in \
+            202612270001_identity_membership_foundation.sql \
+            202612290001_rls_security_foundation.sql \
+            202612290002_membership_workflow.sql \
+            202612290003_congregation_provisioning.sql
+          do
+            if [[ ! -f "supabase/migrations/$migration" ]]; then
+              echo "Required repository migration is missing: $migration"
+              exit 1
+            fi
+          done
+      - name: Start disposable local Supabase stack
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          # CLI startup can print generated local API credentials. Keep all
+          # startup output in a private runner temp file, never in Actions logs.
+          if ! supabase start > "$RUNNER_TEMP/novara-supabase-start.log" 2>&1; then
+            echo "Disposable local Supabase stack failed to start."
+            exit 1
+          fi
+      - name: Apply all repository migrations in timestamp order to local database
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          if ! supabase db reset --no-seed > "$RUNNER_TEMP/novara-supabase-reset.log" 2>&1; then
+            echo "Local database reset or repository migrations failed."
+            exit 1
+          fi
+      - name: Run pgTAP security and workflow integration tests
+        run: supabase test db --jobs 1
+      - name: Capture private local CLI status for HTTP tests
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          status_file="$RUNNER_TEMP/novara-local-supabase-status.json"
+          if ! supabase status --output json > "$status_file" 2> "$RUNNER_TEMP/novara-supabase-status.log"; then
+            echo "Unable to read disposable local Supabase status."
+            exit 1
+          fi
+          chmod 600 "$status_file"
+          echo "NOVARA_SUPABASE_STATUS_FILE=$status_file" >> "$GITHUB_ENV"
+      - name: Run real Auth email and PostgREST JWT integration tests
+        env:
+          SUPABASE_STATUS_FILE: ${{ runner.temp }}/novara-local-supabase-status.json
+          SUPABASE_WORKDIR: ${{ github.workspace }}
+        run: node --test tests/integration/real-auth-postgrest.test.mjs
+      - name: Reset local database for the Next.js journey
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          if ! supabase db reset --no-seed > "$RUNNER_TEMP/novara-supabase-reset-app.log" 2>&1; then
+            echo "Local database reset before the Next.js journey failed."
+            exit 1
+          fi
+      - name: Run actual Next.js onboarding over local HTTP
+        env:
+          SUPABASE_STATUS_FILE: ${{ runner.temp }}/novara-local-supabase-status.json
+          SUPABASE_WORKDIR: ${{ github.workspace }}
+        run: node --test tests/integration/next-app-onboarding.test.mjs
+      - name: Stop disposable local database
+        if: always()
+        shell: bash
+        run: |
+          umask 077
+          supabase stop --no-backup > "$RUNNER_TEMP/novara-supabase-stop.log" 2>&1 || true
+          rm -f "$RUNNER_TEMP/novara-local-supabase-status.json" "$RUNNER_TEMP/novara-supabase-start.log" "$RUNNER_TEMP/novara-supabase-status.log" "$RUNNER_TEMP/novara-supabase-reset.log" "$RUNNER_TEMP/novara-supabase-reset-app.log" "$RUNNER_TEMP/novara-supabase-stop.log"
