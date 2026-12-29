@@ -89,6 +89,46 @@ h1 em, h2 em { color: var(--teal); font-weight: 500; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
+/* Membership workflow pages */
+.membership-page { background:#f3f5ef; }
+.membership-header { min-height:76px; padding:12px 6%; display:flex; align-items:center; justify-content:space-between; gap:20px; border-bottom:1px solid #e4e9e1; background:#fffefa; }
+.membership-header .app-brand { text-decoration:none; }
+.membership-header .app-brand small { margin-left:5px; }
+.membership-signed-in,.membership-back { color:#71817a; font-size:12px; }
+.membership-back:hover,.membership-custodian-link a:hover { color:#236c61; }
+.membership-shell { width:min(100% - 40px, 980px); margin:0 auto; padding:58px 0 84px; }
+.membership-narrow { max-width:650px; }
+.membership-eyebrow { margin:0 0 12px; color:#236c61; font-size:10px; font-weight:700; letter-spacing:.17em; }
+.membership-title { margin:0 0 18px; color:#19312e; font:500 clamp(38px,5vw,58px)/1.08 'Playfair Display',Georgia,serif; letter-spacing:-.035em; }
+.membership-copy { max-width:690px; color:#71817a; font-size:14px; line-height:1.8; }
+.membership-card-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr)); gap:16px; margin-top:22px; }
+.membership-card,.membership-invite-form { padding:23px; border:1px solid #e1e8df; border-radius:5px; background:#fffefa; box-shadow:0 8px 26px #1c4d3908; }
+.membership-card h2,.membership-review-group h3 { margin:8px 0 10px; color:#19312e; font:500 23px/1.25 'Playfair Display',Georgia,serif; }
+.membership-card p,.membership-review-group p { margin-bottom:15px; color:#71817a; font-size:13px; line-height:1.75; }
+.membership-label { color:#829087; font-size:9px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; }
+.membership-button { display:inline-flex; align-items:center; justify-content:center; min-height:42px; padding:11px 15px; border:0; border-radius:3px; color:white; background:#236c61; font-size:11px; font-weight:700; text-align:center; }
+.membership-button:hover { background:#174c46; }
+.membership-button:disabled { opacity:.65; cursor:wait; }
+.link-button { text-decoration:none; }
+.membership-list,.membership-review-list { margin:15px 0 0; padding:0; list-style:none; }
+.membership-list li { display:flex; align-items:center; justify-content:space-between; gap:15px; padding:12px 0; border-top:1px solid #edf0e9; color:#354c44; font-size:12px; }
+.membership-status { padding:5px 8px; border-radius:20px; background:#f0f2ed; color:#657674; font-size:9px; white-space:nowrap; }
+.membership-status.active { background:#e4f1e8; color:#226144; }.membership-status.pending { background:#f7f0dd; color:#86672c; }.membership-status.suspended,.membership-status.revoked { background:#f8e9e5; color:#914d3e; }
+.membership-workspace { margin-top:55px; }
+.membership-section-heading { margin-bottom:16px; }.membership-section-heading h2 { margin:0; font:500 32px/1.2 'Playfair Display',Georgia,serif; }
+.membership-invite-form { display:flex; flex-direction:column; gap:12px; }
+.membership-invite-form label { color:#304941; font-size:12px; font-weight:600; }
+.membership-form-row { display:flex; gap:9px; }
+.membership-form-row input { flex:1; min-width:0; padding:12px; border:1px solid #d8e1d8; border-radius:3px; color:#19312e; background:#fff; font-size:13px; }
+.membership-message,.membership-notice { padding:12px 14px; border-radius:3px; font-size:12px; line-height:1.6; }
+.membership-message.success,.membership-notice.success { color:#245c3f; background:#e8f2e9; }.membership-message.error,.membership-notice.error { color:#824538; background:#f8e9e5; }
+.membership-review-group { margin-top:19px; padding:20px; border:1px solid #e1e8df; border-radius:5px; background:#fffefa; }
+.membership-review-group h3 { margin-top:0; }
+.membership-review-list li { display:flex; align-items:center; justify-content:space-between; gap:18px; padding:14px 0; border-top:1px solid #edf0e9; }
+.membership-review-list li div { display:flex; flex-direction:column; gap:5px; }.membership-review-list strong { color:#304941; font-size:12px; }.membership-review-list span { color:#829087; font-size:10px; }
+.membership-candidate-list { display:grid; gap:12px; margin-top:25px; }.membership-candidate { display:flex; align-items:center; justify-content:space-between; gap:18px; }.membership-candidate p { margin:0; font-size:11px; }.membership-custodian-link { margin-top:50px; color:#71817a; font-size:11px; }.membership-notice { margin:17px 0; }
+@media (max-width:650px) { .membership-header { align-items:flex-start; flex-direction:column; padding:14px 6%; }.membership-shell { width:min(100% - 30px,980px); padding-top:38px; }.membership-form-row,.membership-review-list li,.membership-candidate { align-items:stretch; flex-direction:column; }.membership-form-row .membership-button { width:100%; }.membership-review-list li form,.membership-review-list li button,.membership-candidate form,.membership-candidate button { width:100%; } }
+
 
 /* NOVARA interactive pilot experience */
 .novara-app { --app-ink:#19312e; --app-muted:#71817a; --app-teal:#236c61; --app-deep:#174c46; --app-paper:#fffefa; --app-wash:#f3f5ef; color:var(--app-ink); background:var(--app-paper); min-height:100vh; }

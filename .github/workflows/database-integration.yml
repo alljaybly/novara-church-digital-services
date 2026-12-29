@@ -73,6 +73,25 @@ jobs:
             echo "Disposable local Supabase stack failed to start."
             exit 1
           fi
+      - name: Apply only the identity and RLS foundation migrations
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          if ! supabase db reset --no-seed --version 202612290001 \
+            > "$RUNNER_TEMP/novara-rls-reset.log" 2>&1; then
+            echo "Base and RLS foundation migrations failed in the disposable stack."
+            exit 1
+          fi
+      - name: Run isolated RLS foundation pgTAP gate before migration 002
+        shell: bash
+        run: |
+          set -euo pipefail
+          if ! supabase test db --jobs 1 supabase/tests/rls_security_foundation.test.sql \
+            > "$RUNNER_TEMP/novara-rls-test.log" 2>&1; then
+            echo "The isolated RLS foundation pgTAP gate failed."
+            exit 1
+          fi
       - name: Apply all repository migrations in timestamp order to local database
         shell: bash
         run: |
@@ -121,4 +140,4 @@ jobs:
         run: |
           umask 077
           supabase stop --no-backup > "$RUNNER_TEMP/novara-supabase-stop.log" 2>&1 || true
-          rm -f "$RUNNER_TEMP/novara-local-supabase-status.json" "$RUNNER_TEMP/novara-supabase-start.log" "$RUNNER_TEMP/novara-supabase-status.log" "$RUNNER_TEMP/novara-supabase-reset.log" "$RUNNER_TEMP/novara-supabase-reset-app.log" "$RUNNER_TEMP/novara-supabase-stop.log"
+          rm -f "$RUNNER_TEMP/novara-local-supabase-status.json" "$RUNNER_TEMP/novara-supabase-start.log" "$RUNNER_TEMP/novara-supabase-status.log" "$RUNNER_TEMP/novara-supabase-reset.log" "$RUNNER_TEMP/novara-supabase-reset-app.log" "$RUNNER_TEMP/novara-supabase-stop.log" "$RUNNER_TEMP/novara-rls-reset.log" "$RUNNER_TEMP/novara-rls-test.log"
