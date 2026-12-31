@@ -1,74 +1,96 @@
-# NOVARA — Congregation Connect
+# NOVARA — Church Digital Services
 
-**Status:** Working front-end pilot demonstration; not yet a production service.
+**Status:** Public customer demonstration deployed; product remains in controlled development and is not a production church-management service.
 
-NOVARA is an independent, subscription-based digital services platform for churches. This repository contains NOVARA-owned product code and its architecture, security and delivery decisions. It is not a rebranded copy of an upstream church platform.
+NOVARA is an independent digital-services platform being developed to help churches communicate with members and visitors, organise congregation information, and make useful services more accessible. The intended model is that NOVARA maintains the technology while each church retains control of its own information, policies and authorised users.
 
-## Current application
+## Public demonstration
 
-The Next.js application runs in GitHub Codespaces and provides a clickable demonstration with three perspectives:
+**Explore NOVARA:** https://novara-church-digital-services.netlify.app/
 
-- **Visitor:** public congregation information.
-- **Member:** sample notices, events and resources.
-- **Church administrator:** sample congregation administration and notice management.
+The public site is an early, fictional-data demonstration. It is intended to help prospective church partners understand the direction of the product and explore sample visitor, member and administrator experiences.
 
-The demonstration includes navigation, notice search and detail views, local-only notice creation, and accessibility display controls.
+For instructions, see [NOVARA Demo Quick Start](NOVARA-DEMO-QUICK-START.md).
 
-**Important:** all demonstration records are fictional and held in browser-side React state. A Supabase Auth email sign-in scaffold is present for synthetic development, but the demonstration has no complete account provisioning, NOVARA membership authorisation, database-backed application data, persistent notice storage, tenant isolation, email or push delivery, or production authorisation. Creating a notice in the demo does not save it to a server. Supabase Auth is selected for development only; production provider and data-residency approval remain outstanding.
+### What can be explored
 
-## First product
+- **Visitor experience:** a sample congregation welcome page, community information, notices, events, programmes and resource descriptions.
+- **Member preview:** a fictional sample member profile and member-facing content. This is a preview, not a real member account or sign-in.
+- **Administrator preview:** illustrative sample congregation information and local sample notice/event management controls.
 
-**NOVARA Congregation Connect — Pilot Edition**
+### Important demonstration boundaries
 
-The intended initial pilot capabilities are:
+- All people, congregation details, notices, events and counts shown in the demo are fictional examples.
+- Demo changes are stored in the current browser profile using browser-local storage. They are not sent to a NOVARA server or shared with a church.
+- The administrator preview does not grant administrative permissions and does not change a database.
+- Resource entries are sample descriptions; they do not provide real church documents or downloads.
+- Do not enter real personal information, member records, pastoral information, children's information, financial information or confidential church material.
+- The public demo does not provide production account registration, verified congregation membership, live church administration, server-backed congregation records, real email/push notifications or an operational multi-church service.
+- Sign-in and account routes are not part of the fictional public demo promise; do not rely on them as an available customer service.
 
-1. Public congregation profile and website.
-2. Member registration, verification and sign-in.
+The public Netlify deployment is a demonstration deployment only. It must not be represented as a production service or used to manage a real congregation.
+
+## Intended first product
+
+**NOVARA Congregation Connect — Pilot Edition** is intended to develop in stages, with scope validated with church partners. The initial direction includes:
+
+1. Public congregation information and welcome experience.
+2. Member identity, invitation, verification and sign-in.
 3. Member profiles and scoped role-based permissions.
-4. Congregation noticeboard.
-5. Events and opt-in reminders (no booking/RSVP in the initial release).
+4. Congregation notices and announcements.
+5. Events and opt-in reminders.
 6. Digital service programmes.
-7. Basic church resource library.
+7. A basic church resource library.
 8. Essential congregation administration.
+
+These are product goals, not a claim that every capability is currently available in the public demonstration or ready for pilot use.
 
 ## Current technical setup
 
-- Next.js 16 and React 19.
-- Node.js 24 and Yarn 4.15.0.
-- Yarn configured with the `node-modules` linker.
-- GitHub Codespaces is the current development environment.
-- The committed `yarn.lock` is the dependency reproducibility baseline.
+- Next.js 16.4.6 and React 19.2.6.
+- Node.js 24 or newer.
+- Yarn 4.15.0.
+- GitHub repository: `alljaybly/novara-church-digital-services`.
+- Current working branch: `pilot-readiness`.
+- Netlify hosts the public demonstration; GitHub is the source repository.
+- Supabase is used for development foundations. The public fictional-data demo is not a live church data service.
 
-The Codespaces preview is for development and demonstration only. It is not production hosting.
+## Run locally
 
-## Important boundaries
+Use Node.js 24 or newer and Corepack/Yarn.
 
-- No live personal, pastoral, financial or children's data belongs in development fixtures.
-- No paid hosting, API, database, domain or vendor commitment is assumed.
-- ChurchApps/B1 remains a candidate foundation pending the validation gates in `docs/FOUNDATION-DECISIONS.md`.
-- No upstream repository is modified by this project.
-- Do not deploy this demonstration as a production service.
+```bash
+corepack yarn install
+corepack yarn dev
+```
+
+Then open http://localhost:3000.
+
+For a production build check:
+
+```bash
+corepack yarn build
+```
+
+## Project boundaries and safety
+
+- Keep all development and demonstration fixtures synthetic.
+- Never place secrets, service-role keys, credentials or private church data in source control or client-side code.
+- Do not add live personal, pastoral, financial or children's data until the relevant security, privacy, safeguarding, legal and operational controls have been reviewed and tested.
+- Do not assume paid hosting, APIs, domains or vendor commitments without explicit approval.
+- A successful build or public demo deployment does not, by itself, establish production security, operational readiness or pilot readiness.
 
 ## Project documents
 
+- [NOVARA Demo Quick Start](NOVARA-DEMO-QUICK-START.md) — how to explore the public demonstration safely.
 - `docs/PRODUCT-SCOPE.md` — first pilot scope and exclusions.
 - `docs/FOUNDATION-DECISIONS.md` — current decisions and validation gates.
 - `docs/SECURITY-AND-PRIVACY.md` — security, privacy and safeguarding requirements.
 - `docs/DELIVERY-ROADMAP.md` — practical build sequence.
-- `docs/IMPLEMENTATION-READINESS.md` — current engineering status and next gates.
+- `docs/IMPLEMENTATION-READINESS.md` — engineering status and next gates.
 - `architecture/DOMAIN-MODEL.md` — initial conceptual domain model.
 - `architecture/SYSTEM-BOUNDARIES.md` — proposed system boundaries.
 
-## Next engineering gate
+## Before inviting a church to pilot
 
-Design and test the persistent data foundation before connecting real users:
-
-- choose a maintainable, affordable database and deployment approach;
-- define platform, congregation and user ownership boundaries;
-- implement server-side authorisation for every data operation;
-- prove that one congregation cannot read or change another congregation's private data;
-- define account verification, role assignment, audit and data export;
-- test backup and restore;
-- keep all test data synthetic.
-
-Do not add live congregation or member data until the security, privacy, operational and legal gates have been reviewed.
+A public demonstration is suitable for an introductory discussion, not for handling real church operations. Before a real pilot, NOVARA must establish and verify the required hosting and environment configuration, authentication and membership workflows, tenant isolation, permissions, auditability, backups and restore, privacy/data handling, safeguarding, support and incident procedures. Each capability must be clearly distinguished as built, tested and deployed before it is described as ready.
