@@ -83,6 +83,7 @@ corepack yarn build
 ## Project documents
 
 - [NOVARA Demo Quick Start](NOVARA-DEMO-QUICK-START.md) — how to explore the public demonstration safely.
+- [NOVARA Trust and Pilot Readiness](NOVARA-TRUST-AND-PILOT-READINESS.md) — data control, privacy, security, safeguarding and pilot gates.
 - `docs/PRODUCT-SCOPE.md` — first pilot scope and exclusions.
 - `docs/FOUNDATION-DECISIONS.md` — current decisions and validation gates.
 - `docs/SECURITY-AND-PRIVACY.md` — security, privacy and safeguarding requirements.
