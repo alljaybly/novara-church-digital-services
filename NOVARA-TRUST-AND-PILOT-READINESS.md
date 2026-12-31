@@ -132,6 +132,25 @@ A pilot should demonstrate that:
 - the system is usable on the mobile devices and assistive technologies used by the congregation;
 - the church confirms a practical improvement over its existing communication process.
 
+## 8A. Readiness snapshot — 31 December 2026
+
+| Capability | Status | Evidence / limitation |
+|---|---|---|
+| Public fictional-data demo | **DEPLOYED** | Netlify public URL is available for exploration. |
+| Visitor, member and administrator preview journeys | **BUILT** | The member and administrator screens are previews, not real authenticated roles. |
+| Sample notice/event editing | **BUILT** | Changes persist in browser-local storage only; no church database is changed. |
+| Next.js build and TypeScript checks | **TESTED** | Reported passing in development; this does not certify the deployed service. |
+| Supabase schema, RLS and membership workflow foundations | **BUILT / LOCALLY TESTED** | Repository migrations and automated tests exist; hosted migration state and effective privileges still require verification. |
+| Netlify-to-Supabase live connection | **NOT ENABLED / NOT VERIFIED** | Not required for the current fictional-data demonstration. |
+| Deployed invitation, sign-in and membership lifecycle | **NOT PILOT-VERIFIED** | Development flows exist; deployed end-to-end behaviour and email delivery are not established. |
+| Production cross-congregation isolation | **NOT VERIFIED** | Must pass tests against the intended hosted environment before real data is accepted. |
+| Independent security assessment | **NOT COMPLETED / NOT CLAIMED** | No external penetration test or certification is claimed. |
+| POPIA legal assessment and customer agreements | **NOT COMPLETED** | Qualified review and written terms are required before live processing. |
+| Safeguarding operational procedures | **NOT PILOT-READY** | Church-specific responsibilities, reporting and escalation must be agreed. |
+| Mobile device testing | **NOT VERIFIED** | Responsive layouts exist; actual Android/iOS device results have not been recorded. |
+| Backup restoration and incident rehearsal | **NOT VERIFIED FOR PILOT** | Evidence and practical exercises are required. |
+| Real congregation pilot | **NOT READY** | Do not use the public demo for real operations or member data. |
+
 ## 9. What NOVARA will not promise prematurely
 
 NOVARA will not describe a feature as ready simply because it appears in a demonstration or exists in source code. Status will be distinguished as **planned, built, locally tested, deployed, production-verified or pilot-ready**.
