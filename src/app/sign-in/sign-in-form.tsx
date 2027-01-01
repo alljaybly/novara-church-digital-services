@@ -1,87 +1,34 @@
 "use client";
 
-import { useState } from "react";
-import { createSupabaseBrowserClient } from "@/lib/supabase/client";
+import Link from "next/link";
 
 export default function SignInForm() {
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setMessage("");
-    setLoading(true);
-
-    try {
-      const supabase = createSupabaseBrowserClient();
-
-      const { error } = await supabase.auth.signInWithOtp({
-        email: email.trim(),
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
-          shouldCreateUser: false,
-        },
-      });
-
-      if (error) throw error;
-
-      setMessage("If this email belongs to an invited NOVARA user, a sign-in link has been sent.");
-    } catch (error) {
-      setMessage(
-        error instanceof Error
-          ? error.message
-          : "Unable to request a sign-in link. Please try again."
-      );
-    } finally {
-      setLoading(false);
-    }
-  }
-
   return (
     <main style={{ minHeight: "100vh", display: "grid", placeItems: "center", padding: "24px", background: "#f7f6f0" }}>
-      <section style={{ width: "100%", maxWidth: "440px", padding: "36px", borderRadius: "18px", background: "#fffefa", boxShadow: "0 12px 40px rgba(23,44,43,0.08)" }}>
+      <section style={{ width: "100%", maxWidth: "480px", padding: "36px", borderRadius: "18px", background: "#fffefa", boxShadow: "0 12px 40px rgba(23,44,43,0.08)" }}>
         <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "30px" }}>
           <div style={{ width: "42px", height: "42px", display: "grid", placeItems: "center", borderRadius: "12px", background: "#1f6861", color: "white", fontSize: "24px", fontWeight: 600 }}>N</div>
           <span style={{ color: "#172c2b", fontSize: "25px", letterSpacing: "2px" }}>NOVARA</span>
         </div>
 
-        <h1 style={{ color: "#172c2b", fontSize: "30px", marginBottom: "10px" }}>Welcome back</h1>
-        <p style={{ color: "#657674", lineHeight: 1.6, marginBottom: "26px" }}>
-          Enter your invited email address. We’ll send you a secure sign-in link.
+        <p style={{ display: "inline-block", margin: "0 0 16px", padding: "7px 11px", borderRadius: "999px", background: "#e8f1ed", color: "#1f6861", fontSize: "12px", fontWeight: 700, letterSpacing: "0.06em" }}>
+          COMING SOON · INVITATION-ONLY PILOT ACCESS
+        </p>
+        <h1 style={{ color: "#172c2b", fontSize: "30px", lineHeight: 1.2, margin: "0 0 12px" }}>Member sign-in is being prepared</h1>
+        <p style={{ color: "#536663", lineHeight: 1.65, margin: "0 0 18px" }}>
+          Secure member access will open when the live NOVARA membership service has been connected and tested. Pilot access will be provided by invitation through an authorised congregation administrator.
+        </p>
+        <p style={{ color: "#536663", lineHeight: 1.65, margin: "0 0 26px" }}>
+          There is no need to enter an email address or register here. You can explore the public demonstration using fictional sample information in the meantime.
         </p>
 
-        <form onSubmit={handleSubmit}>
-          <label htmlFor="email" style={{ display: "block", marginBottom: "8px", color: "#172c2b", fontWeight: 600 }}>Email address</label>
-          <input
-            id="email"
-            type="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            placeholder="you@example.com"
-            style={{ boxSizing: "border-box", width: "100%", padding: "14px", border: "1px solid #d8dfda", borderRadius: "9px", fontSize: "16px", marginBottom: "18px" }}
-          />
-
-          <button
-            type="submit"
-            disabled={loading}
-            style={{ width: "100%", padding: "14px", border: 0, borderRadius: "9px", background: loading ? "#657674" : "#1f6861", color: "white", fontSize: "16px", fontWeight: 600, cursor: loading ? "wait" : "pointer" }}
-          >
-            {loading ? "Sending…" : "Send sign-in link"}
-          </button>
-        </form>
-
-        {message && (
-          <p role="status" style={{ marginTop: "20px", color: "#174c48", lineHeight: 1.5 }}>
-            {message}
-          </p>
-        )}
-
-        <p style={{ marginTop: "28px", color: "#657674", fontSize: "13px", lineHeight: 1.5 }}>
-          Access is by invitation. If you need access, contact your congregation administrator.
-        </p>
+        <Link href="/" style={{ display: "block", boxSizing: "border-box", width: "100%", padding: "14px 18px", borderRadius: "9px", background: "#1f6861", color: "white", fontSize: "16px", fontWeight: 600, textAlign: "center", textDecoration: "none" }}>
+          Back to the NOVARA demonstration →
+        </Link>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", marginTop: "22px", fontSize: "14px" }}>
+          <Link href="/guide" style={{ color: "#1f6861", fontWeight: 600 }}>Read the quick-start guide</Link>
+          <Link href="/roadmap" style={{ color: "#1f6861", fontWeight: 600 }}>View the roadmap</Link>
+        </div>
       </section>
     </main>
   );
