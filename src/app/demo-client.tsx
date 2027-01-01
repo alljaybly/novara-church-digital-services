@@ -216,7 +216,7 @@ export default function DemoClient() {
         </a>
         <nav className="app-nav" aria-label="Main navigation">
           {sections.map((section) => <button type="button" key={section} className={activeSection === section ? "nav-active" : ""} aria-current={activeSection === section ? "page" : undefined} onClick={() => { setActiveSection(section); setSelectedItem(null); setShowForm(false); }}>{section}</button>)}
-          <Link className="app-nav-roadmap" href="/roadmap">Roadmap &amp; Ideas</Link>
+          <Link className="app-nav-roadmap" href="/guide">Quick start</Link><Link className="app-nav-roadmap" href="/roadmap">Roadmap &amp; Ideas</Link>
         </nav>
         <div className="header-tools">
           <button type="button" className="tool-button" onClick={() => setLargeText((value) => !value)} aria-pressed={largeText} aria-label="Toggle larger text">A<span>+</span></button>
@@ -349,7 +349,7 @@ export default function DemoClient() {
 
       {selectedItem && <div className="modal-backdrop" role="presentation" onClick={() => setSelectedItem(null)}><section className="notice-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" onClick={(event) => event.stopPropagation()}><button type="button" className="modal-close" onClick={() => setSelectedItem(null)} aria-label="Close details">×</button><p className="eyebrow">{selectedItem.category}</p><h2 id="modal-title">{selectedItem.title}</h2><p>{selectedItem.detail}</p>{selectedItem.date && <span>{selectedItem.date}</span>}<button type="button" className="primary-action small-action" onClick={() => setSelectedItem(null)}>Close</button></section></div>}
 
-      <footer className="app-footer"><a className="app-brand" href="#top" onClick={() => chooseView("visitor")}><span className="app-brand-mark">N</span><span>NOVARA <small>CONNECT</small></span></a><p>Designed to help communities stay connected.</p><Link href="/roadmap">Roadmap &amp; Ideas</Link><span>© 2026 NOVARA · Fictional pilot</span></footer>
+      <footer className="app-footer"><a className="app-brand" href="#top" onClick={() => chooseView("visitor")}><span className="app-brand-mark">N</span><span>NOVARA <small>CONNECT</small></span></a><p>Designed to help communities stay connected.</p><Link href="/guide">Quick start guide</Link><Link href="/roadmap">Roadmap &amp; Ideas</Link><span>© 2027 NOVARA · Fictional pilot</span></footer>
     </main>
   );
 }
